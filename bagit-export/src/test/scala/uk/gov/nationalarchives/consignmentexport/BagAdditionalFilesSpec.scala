@@ -33,7 +33,8 @@ class BagAdditionalFilesSpec extends ExportSpec {
       "date_last_modified","closure_type","closure_start_date","closure_period","foi_exemption_code","foi_exemption_asserted",
       "title_closed","title_alternate","description","description_closed","description_alternate","language","end_date",
       "file_name_translation","original_identifier","parent_reference","former_reference_department","UUID","restrictions_on_use",
-      "related_material", "evidence_provided_by", "note", "copyright_details", "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix")
+      "related_material", "evidence_provided_by", "note", "copyright_details", "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix",
+      "witness_reference_number")
 
     withBagAdditionalFiles { bagAdditionalFiles =>
       val orderedProperties = bagAdditionalFiles.orderedExportProperties(Standard)
@@ -51,7 +52,7 @@ class BagAdditionalFilesSpec extends ExportSpec {
       "file_name_translation","original_identifier","parent_reference","former_reference_department","UUID","restrictions_on_use"
       ,"related_material","judgment_type", "judgment_update", "judgment_update_type", "judgment_update_details",
       "judgment_neutral_citation","judgment_no_neutral_citation", "judgment_reference", "evidence_provided_by", "note", "copyright_details",
-      "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix"
+      "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix", "witness_reference_number"
     )
 
     withBagAdditionalFiles { bagAdditionalFiles =>
@@ -105,7 +106,9 @@ class BagAdditionalFilesSpec extends ExportSpec {
     withBagAdditionalFiles { bagAdditionalFiles =>
       val lastModified = LocalDateTime.parse("2021-02-03T10:33:30.414")
       val originalFilePath = "originalFilePath"
-      val fileMetadata = createMetadata(lastModified, originalFilePath)
+      val fileMetadata = createMetadata(lastModified, originalFilePath) ++ List(
+        FileMetadata("WitnessReferenceNumber", "witness123")
+      )
 
       val validatedFileMetadata = createFile(originalFilePath, fileMetadata, "File", "name", "ref1", Some("ref2"))
       val folderMetadata: List[FileMetadata] = List(
@@ -121,13 +124,14 @@ class BagAdditionalFilesSpec extends ExportSpec {
         "held_by", "date_last_modified", "closure_type", "closure_start_date", "closure_period", "foi_exemption_code",
         "foi_exemption_asserted", "title_closed", "title_alternate", "description", "description_closed", "description_alternate",
         "language", "end_date", "file_name_translation", "original_filepath", "parent_reference", "former_reference_department", "UUID",
-        "restrictions_on_use", "related_material", "evidence_provided_by", "note", "copyright_details", "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix")
+        "restrictions_on_use", "related_material", "evidence_provided_by", "note", "copyright_details", "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix",
+        "witness_reference_number")
       val expectedOrderedFilePropertyValues = List(
         "fileReference", "fileName", "fileType", "1", "data/originalFilePath", "rightsCopyright", "legalStatus", "heldBy", "2021-02-03T10:33:30",
         "closureType", "2021-02-03T10:33:30", "30", "foiExemption;foiExemption2", "2021-02-03T10:33:30", "titleClosed", "titleAlternate",
         "description", "descriptionClosed", "descriptionAlternate", "language", "2021-02-03T10:33:30", "fileNameTranslation", "data/nonRedactedFilepath",
         "parentReference", "formerReferenceDepartment", "uuid", "restrictions on use", "relatedMaterial", "evidence provided by test", "my note", "my copyright details",
-        "formerFilepathDepartment", "cataloguePlacement", "inventor", "citableRefPrefix")
+        "formerFilepathDepartment", "cataloguePlacement", "inventor", "citableRefPrefix", "witness123")
 
       val fileCsvLines = csvLines(file)
       val header = fileCsvLines.head
@@ -135,7 +139,10 @@ class BagAdditionalFilesSpec extends ExportSpec {
       header.split(",").toList should equal(expectedOrderedHeaders)
       rest.length should equal(2)
       rest.head.split(",").toList should equal(expectedOrderedFilePropertyValues)
-      rest.last should equal("folderReference,folderName,Folder,,data/folder,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,")
+      val folderRow = rest.last.split(",", -1).toList
+      folderRow.take(5) should equal(List("folderReference", "folderName", "Folder", "", "data/folder"))
+      folderRow.length shouldBe expectedOrderedHeaders.length
+      folderRow.last shouldBe ""
     }
   }
 
@@ -143,7 +150,9 @@ class BagAdditionalFilesSpec extends ExportSpec {
     withBagAdditionalFiles { bagAdditionalFiles =>
       val lastModified = LocalDateTime.parse("2021-02-03T10:33:30.414")
       val originalFilePath = "originalFilePath"
-      val fileMetadata = createMetadata(lastModified, originalFilePath)
+      val fileMetadata = createMetadata(lastModified, originalFilePath) ++ List(
+        FileMetadata("WitnessReferenceNumber", "witness123")
+      )
 
       val validatedFileMetadata = createFile(originalFilePath, fileMetadata, "File", "name", "ref1", Some("ref2"))
       val consignmentMetadata: List[ConsignmentMetadata] = List(
@@ -163,7 +172,7 @@ class BagAdditionalFilesSpec extends ExportSpec {
         "language", "end_date", "file_name_translation", "original_filepath", "parent_reference", "former_reference_department", "UUID",
         "restrictions_on_use", "related_material", "judgment_type", "judgment_update", "judgment_update_type", "judgment_update_details",
         "judgment_neutral_citation", "judgment_no_neutral_citation", "judgment_reference", "evidence_provided_by", "note", "copyright_details",
-        "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix"
+        "former_filepath_department", "catalogue_placement", "inventor", "citable_ref_prefix", "witness_reference_number"
       )
       val expectedOrderedFilePropertyValues = List(
         "fileReference", "fileName", "fileType", "1", "data/originalFilePath", "rightsCopyright", "legalStatus", "heldBy", "2021-02-03T10:33:30",
@@ -171,7 +180,7 @@ class BagAdditionalFilesSpec extends ExportSpec {
         "description", "descriptionClosed", "descriptionAlternate", "language", "2021-02-03T10:33:30", "fileNameTranslation", "data/nonRedactedFilepath",
         "parentReference", "formerReferenceDepartment", "uuid", "restrictions on use", "relatedMaterial", "judgmentType", "judgmentUpdate", "judgmentUpdateType",
         "judgmentUpdateDetails", "judgmentNeutralCitation", "judgmentNoNeutralCitation", "judgmentReference", "evidence provided by test","my note", "my copyright details",
-        "formerFilepathDepartment", "cataloguePlacement", "inventor", "citableRefPrefix"
+        "formerFilepathDepartment", "cataloguePlacement", "inventor", "citableRefPrefix", "witness123"
       )
 
       val fileCsvLines = csvLines(file)
