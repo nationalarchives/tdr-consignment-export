@@ -82,6 +82,7 @@ lazy val bagitExport = (project in file("bagit-export"))
   .settings(commonSettings)
   .settings(
     Test / parallelExecution := false,
+    Test / envVars += ("METADATA_VERSION_OVERRIDE" -> "TDRD-1891-"),
     name := "tdr-consignment-export",
     libraryDependencies ++= Seq(
       authUtils,
