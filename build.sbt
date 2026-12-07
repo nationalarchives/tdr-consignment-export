@@ -100,7 +100,7 @@ lazy val bagitExport = (project in file("bagit-export"))
     (Test / javaOptions) += s"-Dconfig.file=${sourceDirectory.value}/test/resources/application.conf"
   ).enablePlugins(JavaAppPackaging, UniversalPlugin, BuildInfoPlugin)
 
-val nettyVersion = "4.2.20.Final"
+val nettyVersion = "4.2.21.Final"
 val bouncyCastleVersion = "1.87"
 
 ThisBuild / dependencyOverrides ++= Seq(
