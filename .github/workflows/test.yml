@@ -16,6 +16,6 @@ jobs:
       repo-name: tdr-consignment-export
       test-command: |
         docker build -f Dockerfile-tests -t tests .
-        sbt test
+        METADATA_VERSION_OVERRIDE=TDRD-1891- sbt test
     secrets:
       SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
