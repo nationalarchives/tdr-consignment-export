@@ -82,6 +82,7 @@ lazy val bagitExport = (project in file("bagit-export"))
   .settings(commonSettings)
   .settings(
     Test / parallelExecution := false,
+    Test / envVars += ("METADATA_VERSION_OVERRIDE" -> "TDRD-1891-"),
     name := "tdr-consignment-export",
     libraryDependencies ++= Seq(
       authUtils,
@@ -104,9 +105,9 @@ val nettyVersion = "4.2.21.Final"
 val bouncyCastleVersion = "1.87"
 
 ThisBuild / dependencyOverrides ++= Seq(
-  "com.fasterxml.jackson.core" % "jackson-databind" % "2.21.8",
-  "com.fasterxml.jackson.core" % "jackson-core" % "2.21.8",
-  "com.fasterxml.jackson.core" % "jackson-annotations" % "2.21",
+  "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.0",
+  "com.fasterxml.jackson.core" % "jackson-core" % "2.23.0",
+  "com.fasterxml.jackson.core" % "jackson-annotations" % "2.23",
   "io.netty" % "netty-buffer" % nettyVersion,
   "io.netty" % "netty-codec" % nettyVersion,
   "io.netty" % "netty-codec-http" % nettyVersion,
