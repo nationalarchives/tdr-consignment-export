@@ -106,7 +106,7 @@ val bouncyCastleVersion = "1.87"
 ThisBuild / dependencyOverrides ++= Seq(
   "com.fasterxml.jackson.core" % "jackson-databind" % "2.21.8",
   "com.fasterxml.jackson.core" % "jackson-core" % "2.21.8",
-  "com.fasterxml.jackson.core" % "jackson-annotations" % "2.21",
+  "com.fasterxml.jackson.core" % "jackson-annotations" % "2.23",
   "io.netty" % "netty-buffer" % nettyVersion,
   "io.netty" % "netty-codec" % nettyVersion,
   "io.netty" % "netty-codec-http" % nettyVersion,
