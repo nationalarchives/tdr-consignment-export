@@ -38,7 +38,7 @@ object Dependencies {
   lazy val keycloakAdminClient = "org.keycloak" % "keycloak-admin-client" % "26.0.13"
   lazy val testContainers = "com.dimafeng" %% "testcontainers-scala-scalatest" % testContainersVersion
   lazy val testContainersPostgres = "com.dimafeng" %% "testcontainers-scala-postgresql" % testContainersVersion
-  lazy val wiremock = "org.wiremock" % "wiremock" % "3.13.2"
+  lazy val wiremock = "org.wiremock" % "wiremock" % "3.13.3"
   lazy val jsonpath = "com.jayway.jsonpath" % "json-path-assert" % "3.0.0"
   lazy val schemaConfig = "uk.gov.nationalarchives" %% "da-metadata-schema"% "0.0.158"
   lazy val tdrStatuses = "uk.gov.nationalarchives" %% "tdr-statuses" % "0.0.63"
